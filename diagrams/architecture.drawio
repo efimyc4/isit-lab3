@@ -1,0 +1,99 @@
+<mxfile host="app.diagrams.net" modified="2026-10-23T19:05:00.000Z" agent="Claude" version="24.0.0" type="device">
+  <diagram name="Архитектура системы" id="architecture">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="930" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="layerClient" value="Клиентский уровень" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#999999;verticalAlign=top;align=left;spacingLeft=14;spacingTop=6;fontSize=13;fontStyle=2;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="230" y="195" width="580" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="layerServer" value="Серверный уровень (Backend)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#999999;verticalAlign=top;align=left;spacingLeft=14;spacingTop=6;fontSize=13;fontStyle=2;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="90" y="365" width="860" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="layerData" value="Уровень данных" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#999999;verticalAlign=top;align=left;spacingLeft=14;spacingTop=6;fontSize=13;fontStyle=2;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="90" y="775" width="360" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="student" value="Студент" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=14;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="252" y="35" width="56" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher" value="Преподаватель" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=14;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="492" y="35" width="56" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" value="Администратор" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=14;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="732" y="35" width="56" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="frontend" value="Веб-интерфейс (Frontend)&#xa;HTML, CSS, JavaScript" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="270" y="240" width="500" height="75" as="geometry" />
+        </mxCell>
+
+        <mxCell id="controllers" value="Контроллеры&#xa;(обработка HTTP-запросов)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="120" y="415" width="300" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="services" value="Сервисы&#xa;(бизнес-логика)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="120" y="535" width="300" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="repos" value="Репозитории и модели&#xa;(доступ к данным)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="120" y="655" width="300" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="scheduler" value="Планировщик задач&#xa;(cron)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="620" y="415" width="300" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="queue" value="Очередь задач&#xa;(Redis)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="620" y="535" width="300" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="worker" value="Модуль фоновых задач&#xa;(воркер)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="620" y="655" width="300" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="db" value="База данных&#xa;(PostgreSQL)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="120" y="815" width="300" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="email" value="Внешний сервис&#xa;электронной почты" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="620" y="800" width="300" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c1" value="HTTPS" style="html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="student" target="frontend">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="HTTPS" style="html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="teacher" target="frontend">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="HTTPS" style="html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="admin" target="frontend">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="REST API (HTTP/JSON)" style="html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="frontend" target="controllers">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="вызов бизнес-логики" style="html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="controllers" target="services">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="запрос данных" style="html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="services" target="repos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="SQL" style="html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="repos" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="постановка задачи" style="html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="services" target="queue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="задача по расписанию" style="html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="scheduler" target="queue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="выдача задачи" style="html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="queue" target="worker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="SMTP" style="html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="worker" target="email">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="чтение и запись данных" style="html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="worker" target="repos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
