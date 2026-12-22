@@ -1,0 +1,94 @@
+<mxfile host="app.diagrams.net" modified="2026-10-23T19:15:00.000Z" agent="Claude" version="24.0.0" type="device">
+  <diagram name="Диаграмма взаимодействия" id="sequence">
+    <mxGraphModel dx="1300" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1340" pageHeight="930" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="Сценарий «Отметка посещаемости на занятии»" style="text;html=1;align=center;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="420" y="10" width="500" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lfTeacher" value="Преподаватель" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;outlineConnect=0;size=60;fontSize=13;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="12" y="52" width="146" height="848" as="geometry" />
+        </mxCell>
+        <mxCell id="lfFront" value="Frontend" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;outlineConnect=0;size=60;fontSize=13;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="177" y="52" width="146" height="848" as="geometry" />
+        </mxCell>
+        <mxCell id="lfCtrl" value="Контроллер" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;outlineConnect=0;size=60;fontSize=13;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="342" y="52" width="146" height="848" as="geometry" />
+        </mxCell>
+        <mxCell id="lfSvc" value="Сервис" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;outlineConnect=0;size=60;fontSize=13;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="507" y="52" width="146" height="848" as="geometry" />
+        </mxCell>
+        <mxCell id="lfDb" value="База данных" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;outlineConnect=0;size=60;fontSize=13;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="672" y="52" width="146" height="848" as="geometry" />
+        </mxCell>
+        <mxCell id="lfQueue" value="Очередь задач" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;outlineConnect=0;size=60;fontSize=13;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="837" y="52" width="146" height="848" as="geometry" />
+        </mxCell>
+        <mxCell id="lfWorker" value="Воркер" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;outlineConnect=0;size=60;fontSize=13;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="1002" y="52" width="146" height="848" as="geometry" />
+        </mxCell>
+        <mxCell id="lfEmail" value="Сервис Email" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;outlineConnect=0;size=60;fontSize=13;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="1167" y="52" width="146" height="848" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m1" value="отмечает и сохраняет" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#444444;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="85" y="155" as="sourcePoint" /><mxPoint x="250" y="155" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m2" value="POST /api/attendance" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#444444;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="250" y="201" as="sourcePoint" /><mxPoint x="415" y="201" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m3" value="saveAttendance()" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#444444;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="415" y="247" as="sourcePoint" /><mxPoint x="580" y="247" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m4" value="SELECT занятие и студентов" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#444444;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="580" y="293" as="sourcePoint" /><mxPoint x="745" y="293" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m5" value="данные занятия" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeColor=#444444;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="745" y="339" as="sourcePoint" /><mxPoint x="580" y="339" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m6" value="INSERT отметок" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#444444;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="580" y="385" as="sourcePoint" /><mxPoint x="745" y="385" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m7" value="подтверждение" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeColor=#444444;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="745" y="431" as="sourcePoint" /><mxPoint x="580" y="431" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m8" value="задача: проверка лимита пропусков" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#444444;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="580" y="477" as="sourcePoint" /><mxPoint x="910" y="477" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m9" value="результат операции" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeColor=#444444;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="580" y="523" as="sourcePoint" /><mxPoint x="415" y="523" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m10" value="200 OK (JSON)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeColor=#444444;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="415" y="569" as="sourcePoint" /><mxPoint x="250" y="569" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m11" value="«Посещаемость сохранена»" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeColor=#444444;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="250" y="615" as="sourcePoint" /><mxPoint x="85" y="615" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="divider" value="Асинхронная обработка (вне запроса пользователя)" style="text;html=1;align=center;fontSize=13;fontStyle=2;fontColor=#666666;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="400" y="650" width="540" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="dividerLine" style="html=1;endArrow=none;dashed=1;strokeColor=#999999;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="40" y="665" as="sourcePoint" /><mxPoint x="1300" y="665" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="m12" value="выдача задачи" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#444444;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="910" y="715" as="sourcePoint" /><mxPoint x="1075" y="715" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m13" value="SELECT статистики пропусков" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#444444;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1075" y="761" as="sourcePoint" /><mxPoint x="745" y="761" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m14" value="список превысивших лимит" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeColor=#444444;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="745" y="807" as="sourcePoint" /><mxPoint x="1075" y="807" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m15" value="письма (SMTP)" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#444444;fontSize=12;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1075" y="853" as="sourcePoint" /><mxPoint x="1240" y="853" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
